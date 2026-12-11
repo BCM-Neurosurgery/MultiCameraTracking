@@ -2,8 +2,8 @@
 
 **File:** `react_frontend/src/components/Video.js`
 **Status:** Confirmed by automated test, not yet fixed
-**Severity:** High — caused the 2026-04-03 OOM crash and 5.4-hour recording gap
-**Related:** `docs/incident_20260403_oom_crash.md` (full incident report)
+**Severity:** High — caused the DATE OOM crash and 5.4-hour recording gap
+**Related:** `docs/incident_oom_crash.md` (full incident report)
 
 ---
 
@@ -58,7 +58,7 @@ The system has 60 GB RAM. The leak becomes fatal somewhere between 8-24 hours de
 
 ## Test Reproduction
 
-On 2026-04-03, `make validate DURATION=120` confirmed the leak. The test launches headless Chromium against the React app, injects counters on `URL.createObjectURL` and `URL.revokeObjectURL`, and monitors the difference.
+`make validate DURATION=120` confirmed the leak. The test launches headless Chromium against the React app, injects counters on `URL.createObjectURL` and `URL.revokeObjectURL`, and monitors the difference.
 
 ### Test output (2-minute soak)
 

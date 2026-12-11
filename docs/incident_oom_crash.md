@@ -1,9 +1,8 @@
 # Incident Report: OOM Crash and 5-Hour Recording Gap
 
-**Date:** 2026-04-03
 **Affected session:** TRBD003, cameras 24253448/24253450/24253452/24253459/24253460/24253466
 **Data loss window:** ~00:21 to ~05:47 CDT (~5.4 hours)
-**Investigated by:** nbusleep + Claude Code, 2026-04-03
+**Investigated by:** nbusleep + Claude Code
 
 ---
 
@@ -11,10 +10,10 @@
 
 ### Normal operation (through 00:20)
 
-- Recording session started 2026-04-01 ~09:46 CDT, running continuously with 6 cameras.
+- Recording session started DATE ~09:46 CDT, running continuously with 6 cameras.
 - 10-minute segments (~18,000 frames at 30fps) completing normally.
-- Last fully completed segment: `TRBD003_20260402_235101` (6 cams, 18,000 frames).
-- Next segment `TRBD003_20260403_000111` started at 00:01:11 CDT.
+- Last fully completed segment: `TRBD003_DATE_TIME` (6 cams, 18,000 frames).
+- Next segment `TRBD003_DATE_TIME` started at 00:01:11 CDT.
 - Docker container `b7ec3970cac6` had been running for ~4 days 23 hours.
 
 ### OOM crash (00:21)
@@ -48,7 +47,7 @@
 
 ### Recording death (00:21:11–00:21:22)
 
-Application log (`~/data/TRBD-53761/TRBD003/VIDEO/20260401/TRBD003_20260401_094647.log`):
+Application log (`~/data/TRBD-53761/TRBD003/VIDEO/DATE/TRBD003_DATE_TIME.log`):
 
 ```
 00:21:12 WARNING 24253452: failed to get image, streak 1 (GenTL error: -1011)
@@ -64,7 +63,7 @@ Application log (`~/data/TRBD-53761/TRBD003/VIDEO/20260401/TRBD003_20260401_0946
 
 The log ends abruptly at streak 30. No shutdown message, no error summary. The process hung.
 
-Metadata file (`TRBD003_20260403_000111.metadata.jsonl`, 14,745 lines) confirms:
+Metadata file (`TRBD003_DATE_TIME.metadata.jsonl`, 14,745 lines) confirms:
 - Line 14715 (00:21:11.421 UTC): 6 cameras, last good frame
 - Line 14716 (00:21:11.430 UTC): 2 cameras — 9ms later
 - Line 14717 (00:21:15.450 UTC): 0 cameras
@@ -343,11 +342,11 @@ Update `_build_ffmpeg_cmd` in `encoder_worker.py` to add `-pix_fmt yuv420p` when
 
 | Item | Path |
 |------|------|
-| Application log (session) | `~/data/TRBD-53761/TRBD003/VIDEO/20260401/TRBD003_20260401_094647.log` |
-| Orphaned metadata | `~/data/TRBD-53761/TRBD003/VIDEO/20260401/TRBD003_20260403_000111.metadata.jsonl` |
-| Sorted video data | `~/data/VIDEO_DATA_SORTED/TRBD-53761/TRBD003/2026-04-03/` |
-| Kernel OOM logs | `journalctl --since "2026-04-03 00:21:00" --until "2026-04-03 00:21:30"` |
-| Container lifecycle | `journalctl --since "2026-04-03 05:27" --until "2026-04-03 06:00" \| grep docker` |
+| Application log (session) | `~/data/TRBD-53761/TRBD003/VIDEO/DATE/TRBD003_DATE_TIME.log` |
+| Orphaned metadata | `~/data/TRBD-53761/TRBD003/VIDEO/DATE/TRBD003_DATE_TIME.metadata.jsonl` |
+| Sorted video data | `~/data/VIDEO_DATA_SORTED/TRBD-53761/TRBD003/DATE/` |
+| Kernel OOM logs | `journalctl --since "DATE 00:21:00" --until "DATE 00:21:30"` |
+| Container lifecycle | `journalctl --since "DATE 05:27" --until "DATE 06:00" \| grep docker` |
 | Firefox history | `~/snap/firefox/common/.mozilla/firefox/fet5gjhe.default/places.sqlite` (query: `WHERE url LIKE '%localhost%'`) |
 | Frontend code (Video.js) | `react_frontend/src/components/Video.js` |
 | Frontend code (Viewer.js) | `react_frontend/src/components/visualization_js/viewer.js` |

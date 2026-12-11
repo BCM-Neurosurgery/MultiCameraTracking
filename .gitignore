@@ -44,3 +44,17 @@ validation/
 
 .env
 datajoint_config.json
+
+# Local lounge calibration, dependencies, and pilot exports
+outputs/
+outputs/
+
+# Standalone YOLO workflow environments, weights, and generated results
+.venv/
+.cache/
+.tools/
+models/*.pt
+outputs/
+
+Charuco7x5_w_margins.pdf
+

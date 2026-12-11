@@ -23,6 +23,10 @@ This project is under active development and breaking changes may be introduced.
 
 # Usage
 
+For room-independent YOLO pose estimation with project-local dependencies, configurable
+calibration/recording/time ranges, and guppy Slurm jobs, see
+[Pose examples and pilot.py guide](docs/pose_examples.md).
+
 ## Installation:
 
     pip install -r requirements
