@@ -1,0 +1,17 @@
+# Independent environment for scripts/pilot.py (Python 3.11).
+ultralytics==8.3.221
+torch==2.7.1
+torchvision==0.22.1
+opencv-python==4.11.0.86
+# Aniposelib requests contrib; keep both dependency wheels at the same ABI version.
+opencv-contrib-python==4.11.0.86
+numpy==2.2.6
+scipy==1.16.3
+matplotlib==3.10.7
+aniposelib==0.8.0
+jax[cpu]==0.6.2
+jaxopt==0.8.5
+jaxlie==1.4.2
+tqdm==4.67.1
+imageio-ffmpeg==0.6.0
+pytest==8.4.2

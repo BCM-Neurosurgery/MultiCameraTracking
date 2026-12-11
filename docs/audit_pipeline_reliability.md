@@ -1,4 +1,4 @@
-# Pipeline Reliability Audit — 2026-03-29
+# Pipeline Reliability Audit
 
 Comprehensive audit of the FLIR acquisition pipeline for 24/7 clinical recording.
 Covers crash durability, thread safety, error propagation, and failure modes.

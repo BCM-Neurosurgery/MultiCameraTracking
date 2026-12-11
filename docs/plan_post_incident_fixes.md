@@ -1,8 +1,8 @@
-# Plan: Post-Incident Fixes for 2026-04-03 OOM Crash
+# Plan: Post-Incident Fixes for OOM Crash
 
 ## Context
 
-On 2026-04-03, a Firefox browser left open during a multi-day recording session consumed ~18.7 GB of RAM, exhausting the system's 60 GB + 2 GB swap. This caused the network driver to drop camera packets, killing the recording pipeline. The pipeline hung silently for ~5 hours until manually restarted. See `docs/incident_20260403_oom_crash.md` for full incident report.
+A Firefox browser left open during a multi-day recording session consumed ~18.7 GB of RAM, exhausting the system's 60 GB + 2 GB swap. This caused the network driver to drop camera packets, killing the recording pipeline. The pipeline hung silently for ~5 hours until manually restarted. See `docs/incident_oom_crash.md` for full incident report.
 
 This plan addresses the 4 categories of fixes identified: frontend memory leaks, pipeline resilience, infrastructure hardening, and test coverage.
 
